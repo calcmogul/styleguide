@@ -8,7 +8,6 @@ requires-python = ">=3.11"
 dependencies = [
   "clang-format==23.1.5",
   "clang-tidy==23.1.4",
-  "cpplint==2.0.2",
   "gersemi==0.28.0",
   "ruff==0.16.1"
 ]
@@ -35,7 +34,6 @@ wpiformat = "wpiformat:main"
 requires = [
   "clang-format==21.1.2",
   "clang-tidy==21.1.1",
-  "cpplint==2.0.2",
   "setuptools>=61.0",
   "setuptools-git-versioning"
 ]

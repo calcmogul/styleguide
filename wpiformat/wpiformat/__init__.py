@@ -17,7 +17,6 @@ from wpiformat.includeguard import IncludeGuard
 from wpiformat.javaclass import JavaClass
 from wpiformat.jni import Jni
 from wpiformat.licenseupdate import LicenseUpdate
-from wpiformat.lint import Lint
 from wpiformat.pyformat import PyFormat
 from wpiformat.task import BatchTask, PipelineTask, StandaloneTask, Task
 from wpiformat.usingdeclaration import UsingDeclaration
@@ -391,7 +390,7 @@ def main():
         "-no-format",
         dest="no_format",
         action="store_true",
-        help="disable formatting steps, only run linting",
+        help="disable formatting steps, only run clang-tidy if requested",
     )
     parser.add_argument(
         "--version",
@@ -559,11 +558,7 @@ def main():
     ]
 
     all_success = True
-    if args.no_format:
-        # Only run Lint
-        task_pipeline = [Lint()]
-        all_success &= _run_batch(task_pipeline, args, file_batches)
-    else:
+    if not args.no_format:
         # ClangFormat is run after the other tasks so it can clean up their
         # formatting.
         task_pipeline = [
@@ -581,8 +576,7 @@ def main():
         ]
         all_success &= _run_pipeline(task_pipeline, args, filenames)
 
-        # Lint is run last since previous tasks can affect its output.
-        task_pipeline = [CMakeFormat(), PyFormat(), Lint()]
+        task_pipeline = [CMakeFormat(), PyFormat()]
 
         all_success &= _run_batch(task_pipeline, args, file_batches)
 
